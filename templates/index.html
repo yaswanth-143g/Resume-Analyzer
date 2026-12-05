@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Mentor — Resume Analyzer</title>
+<meta name="description" content="AI-powered resume analyzer that scores your resume, identifies missing skills, and provides actionable suggestions.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== AI CAREER MENTOR - PROFESSIONAL DESIGN SYSTEM (INTERMEDIATE) ===== */
+
+:root {
+  /* Colors - Modern Indigo/Emerald Palette */
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.5);
+  --secondary: #8b5cf6;
+  --accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.4);
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  
+  /* Backgrounds */
+  --bg-deep: #101a33;
+  --bg-surface: rgba(255, 255, 255, 0.03);
+  --bg-card: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.12);
+  
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-dim: #64748b;
+  
+  /* Gradients */
+  --grad-main: linear-gradient(135deg, var(--primary), var(--secondary));
+  --grad-accent: linear-gradient(135deg, #10b981, #34d399);
+  --grad-surface: radial-gradient(circle at top left, rgba(99, 102, 241, 0.15), transparent 40%);
+  
+  /* Layout & Spacing */
+  --max-width: 1100px;
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-lg: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px var(--primary-glow);
+  
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-deep);
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Animated Blobs (Intermediate Level) */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  width: 40vh;
+  height: 40vh;
+  border-radius: 50%;
+  background: var(--grad-main);
+  filter: blur(80px);
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+  animation: blob-float 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+body::before {
+  top: -10%;
+  left: -10%;
+}
+
+body::after {
+  bottom: -10%;
+  right: -10%;
+  background: var(--grad-accent);
+  animation-duration: 25s;
+  animation-delay: -5s;
+}
+
+@keyframes blob-float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(10vw, 10vh) scale(1.2); }
+}
+
+/* ===== LAYOUT COMPONENTS ===== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 3rem;
+  box-shadow: 
+    var(--shadow-lg),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  transition: var(--transition-smooth);
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 17, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--grad-main);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--grad-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 99px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--glass-border);
+}
+
+.nav-link.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  text-align: center;
+  padding: 4rem 0 3rem;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  letter-spacing: -1px;
+  background: linear-gradient(to bottom, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== UPLOAD CARD ===== */
+.upload-wrapper {
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.upload-zone {
+  border: 2px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.upload-zone:hover {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.05);
+  transform: translateY(-2px);
+}
+
+.upload-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  filter: drop-shadow(0 0 15px var(--primary-glow));
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  background: var(--grad-main);
+  border: none;
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px var(--primary-glow);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-outline:hover {
+  background: var(--bg-surface);
+  border-color: var(--primary-light);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.btn-download {
+  margin-top: 1.5rem;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  color: var(--primary-light);
+}
+
+.btn-download:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ===== RESULTS GRID (SIDE BY SIDE) ===== */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.result-card-full {
+  grid-column: 1 / -1;
+}
+
+.card-glass {
+  background: var(--bg-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.card-glass:hover {
+  border-color: var(--primary);
+  background: var(--glass-hover);
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== SCORE DISPLAY ===== */
+.score-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.score-item {
+  text-align: center;
+}
+
+.circular-progress {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(var(--fill-color) calc(var(--value) * 3.6deg), rgba(255,255,255,0.05) 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  margin: 0 auto;
+}
+
+.circular-progress::before {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  background: var(--bg-deep);
+  border-radius: 50%;
+}
+
+.score-value {
+  position: relative;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.score-text {
+  position: relative;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+/* ===== LISTS & BADGES ===== */
+.skill-list {
+  list-style: none;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.skill-item:last-child {
+  border-bottom: none;
+}
+
+.status-icon {
+  font-size: 1.2rem;
+}
+
+.icon-check { color: var(--accent); }
+.icon-cross { color: var(--danger); }
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-fresher { background: rgba(99, 102, 241, 0.15); color: var(--primary); }
+.badge-pro { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+
+/* ===== NOTIFICATIONS ===== */
+.alert {
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+
+/* ===== PROFILE MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  width: 380px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  transform: translateY(20px);
+  animation: slideUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes slideUp {
+  to { transform: translateY(0); }
+}
+
+.modal-box h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  background: var(--grad-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.modal-box p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.btn-modal {
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-logout {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-logout:hover {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+.btn-close {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.btn-close:hover {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 850px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+  
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .section-glass {
+    padding: 1.5rem;
+  }
+  
+  .nav {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner container">
+    <a href="/" class="brand">
+      <div class="brand-icon">🤖</div>
+      <span class="brand-name">AI Career Mentor</span>
+    </a>
+    <nav class="nav">
+      <a href="/" class="nav-link active" id="resumeBtn">📝 Resume</a>
+      <a href="/interview" class="nav-link" id="interviewBtn">🎤 Interview</a>
+      <a href="/results" class="nav-link" id="resultsBtn">📊 Results</a>
+      <a href="/history" class="nav-link" id="historyBtn">🕒 History</a>
+      <a href="/jobs" class="nav-link" id="jobsBtn">💼 Jobs</a>
+      <button class="nav-link" id="profileBtn">👤 Profile</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+
+  <div class="hero">
+    <h2>AI Resume Analyzer</h2>
+    <p>Upload your resume and get an instant AI-powered analysis with actionable suggestions</p>
+  </div>
+
+  <!-- UPLOAD CARD -->
+  <div class="upload-wrapper section-glass">
+    <form method="POST" enctype="multipart/form-data">
+      {% if error_msg %}
+      <div class="alert alert-error">
+        <span class="status-icon icon-cross">⚠</span> {{ error_msg }}
+      </div>
+      {% endif %}
+
+      <div class="upload-zone" id="uploadZone">
+        <span class="upload-icon">📄</span>
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">Drop your resume here</h3>
+        <p style="color: var(--text-secondary);">or click to browse — PDF files only</p>
+        <input type="file" name="resume" accept=".pdf" class="file-input" id="fileInput" required>
+      </div>
+
+      <div id="fileName" style="margin-top: 1rem; padding: 0.8rem; background: rgba(99, 102, 241, 0.1); border-radius: var(--radius-md); color: #818cf8; display: none; text-align: center; font-weight: 600;"></div>
+      <button type="submit" class="btn-primary">🚀 Analyze Resume</button>
+    </form>
+  </div>
+
+  <!-- RESULTS -->
+  {% if score is not none %}
+  <div class="section-glass" style="margin-top: 3rem; animation: slideUp 0.6s ease-out;">
+    
+    <!-- SCORE CIRCLES -->
+    <div class="score-flex">
+      
+      <!-- Resume Score -->
+      <div class="score-item">
+        <div class="circular-progress" style="--value: {{score}}; --fill-color: var(--primary);">
+          <div style="position: relative; z-index: 10;">
+            <div class="score-value">{{score}}</div>
+            <div class="score-text">Content</div>
+          </div>
+        </div>
+        <div style="margin-top: 1rem;">
+          <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.3rem;">Content Score</div>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 180px; margin: 0 auto 0.5rem;">
+            {% if score >= 80 %}Excellent! Well prepared.
+            {% elif score >= 60 %}Good, needs minor updates.
+            {% elif score >= 40 %}Average, needs more content.
+            {% else %}Needs significant work.
+            {% endif %}
+          </p>
+          <span class="badge {% if level == 'Fresher' %}badge-fresher{% else %}badge-pro{% endif %}">{{ level }}</span>
+        </div>
+      </div>
+
+      <!-- Format Score -->
+      {% if format_score is not none %}
+      <div class="score-item">
+        <div class="circular-progress" style="--value: {{format_score}}; --fill-color: var(--accent);">
+          <div style="position: relative; z-index: 10;">
+            <div class="score-value">{{format_score}}</div>
+            <div class="score-text">Format</div>
+          </div>
+        </div>
+        <div style="margin-top: 1rem;">
+          <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.3rem;">Format Score</div>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 180px; margin: 0 auto 0.5rem;">
+            {% if format_score >= 80 %}Excellent layout!
+            {% elif format_score >= 60 %}Good formatting.
+            {% elif format_score >= 40 %}Average structure.
+            {% else %}Needs standard sections.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Fresher Score -->
+      {% if fresher_score is not none %}
+      <div class="score-item">
+        <div class="circular-progress" style="--value: {{fresher_score}}; --fill-color: var(--secondary);">
+          <div style="position: relative; z-index: 10;">
+            <div class="score-value">{{fresher_score}}</div>
+            <div class="score-text">Fresher</div>
+          </div>
+        </div>
+        <div style="margin-top: 1rem;">
+          <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.3rem;">Fresher Match</div>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 180px; margin: 0 auto 0.5rem;">
+            {% if fresher_score >= 80 %}Highly competitive fit!
+            {% elif fresher_score >= 60 %}Good starting profile.
+            {% elif fresher_score >= 40 %}Needs foundational skills.
+            {% else %}Add entry-level skills.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- ANALYSIS GRID -->
+    <div class="results-grid">
+      
+      <!-- Missing Skills -->
+      {% if missing %}
+      <div class="card-glass">
+        <h4 class="card-title">🔴 Missing Skills</h4>
+        <ul class="skill-list">
+        {% for skill in missing %}
+          <li class="skill-item"><span class="status-icon icon-cross">✗</span> {{skill}}</li>
+        {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- AI Suggestions -->
+      {% if suggestions %}
+      <div class="card-glass">
+        <h4 class="card-title">🧠 AI Suggestions</h4>
+        <ul class="skill-list">
+        {% for s in suggestions %}
+          <li class="skill-item"><span class="status-icon" style="color: var(--warning);">💡</span> {{s}}</li>
+        {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Format Analysis -->
+      {% if word_count %}
+      <div class="card-glass result-card-full">
+        <h4 class="card-title">📄 Format Analysis</h4>
+        <div class="badge badge-fresher" style="margin-bottom: 1rem;">📝 {{word_count}} words</div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; align-items: start;">
+          {% if found_sections %}
+          <div>
+            <h5 style="color: var(--accent); margin-bottom: 0.8rem; font-size: 0.95rem;">✅ Strong Sections</h5>
+            <ul class="skill-list">
+            {% for sec in found_sections %}
+              <li class="skill-item"><span class="status-icon icon-check">✓</span> {{sec}}</li>
+            {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if missing_sections %}
+          <div>
+            <h5 style="color: var(--danger); margin-bottom: 0.8rem; font-size: 0.95rem;">❌ Needs Improvement</h5>
+            <ul class="skill-list">
+            {% for sec in missing_sections %}
+              <li class="skill-item"><span class="status-icon icon-cross">✗</span> {{sec}}</li>
+            {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+      <button class="btn-outline btn-download" onclick="downloadResults()">📥 Download Full Report</button>
+    </div>
+
+  </div>
+  {% endif %}
+
+</main>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3>👤 Profile</h3>
+    <p id="profileName" style="color: var(--text-primary); font-weight: 600;">Name: User</p>
+    <p id="profileEmail" style="color: var(--text-secondary);">Email: user@email.com</p>
+    <div class="modal-actions">
+      <button class="btn-modal btn-logout" onclick="logout()">Logout</button>
+      <button class="btn-modal btn-close" onclick="closeProfile()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// File input display
+const fileInput = document.getElementById('fileInput');
+const fileName = document.getElementById('fileName');
+const uploadZone = document.getElementById('uploadZone');
+
+fileInput.addEventListener('change', function(){
+  if(this.files.length > 0){
+    fileName.style.display = 'block';
+    fileName.textContent = '📎 ' + this.files[0].name;
+    uploadZone.querySelector('h3').textContent = 'File selected!';
+  }
+});
+
+// Drag & drop
+uploadZone.addEventListener('dragover', function(e){
+  e.preventDefault();
+  this.style.borderColor = 'var(--primary)';
+  this.style.background = 'rgba(99, 102, 241, 0.05)';
+});
+uploadZone.addEventListener('dragleave', function(){
+  this.style.borderColor = 'var(--glass-border)';
+  this.style.background = 'transparent';
+});
+uploadZone.addEventListener('drop', function(e){
+  e.preventDefault();
+  this.style.borderColor = 'var(--glass-border)';
+  this.style.background = 'transparent';
+  fileInput.files = e.dataTransfer.files;
+  fileInput.dispatchEvent(new Event('change'));
+});
+
+// Profile modal
+document.getElementById("profileBtn").onclick = function(){
+  const name = "{{ session.get('user_name', 'User') }}";
+  const email = "{{ session.get('user_email', 'user@example.com') }}";
+  document.getElementById("profileName").innerText = "Name: " + name;
+  document.getElementById("profileEmail").innerText = "Email: " + email;
+  document.getElementById("profileModal").style.display = "flex";
+};
+
+function closeProfile(){
+  document.getElementById("profileModal").style.display = "none";
+}
+
+function logout(){
+  window.location.href = "/logout";
+}
+
+window.onclick = function(event){
+  const modal = document.getElementById("profileModal");
+  if(event.target === modal) modal.style.display = "none";
+}
+</script>
+
+<!-- INJECT JSON FOR JAVASCRIPT EXPORT TO PREVENT IDE LINTING ERRORS -->
+<script id="analysisData" type="application/json">
+{
+  "score": {{ score | default(null) | tojson if score is not none else 'null' }},
+  "format_score": {{ format_score | default(null) | tojson if format_score is not none else 'null' }},
+  "level": {{ level | default('') | tojson }},
+  "missing": {{ missing | default([]) | tojson }},
+  "suggestions": {{ suggestions | default([]) | tojson }},
+  "found_sections": {{ found_sections | default([]) | tojson }},
+  "missing_sections": {{ missing_sections | default([]) | tojson }}
+}
+</script>
+
+<script>
+// Download logic
+function downloadResults() {
+  const rawData = document.getElementById("analysisData").textContent;
+  const data = JSON.parse(rawData);
+
+  let text = "AI Career Mentor - Resume Analysis Report\n";
+  text += "==========================================\n\n";
+  
+  text += `Content Score: ${data.score !== null ? data.score : 'N/A'} / 100\n`;
+  text += `Format Score: ${data.format_score !== null ? data.format_score : 'N/A'} / 100\n`;
+  text += `Level Detected: ${data.level || 'N/A'}\n\n`;
+
+  if (data.missing && data.missing.length > 0) {
+    text += "Missing Skills:\n";
+    data.missing.forEach(item => text += `- ${item}\n`);
+    text += "\n";
+  }
+
+  if (data.suggestions && data.suggestions.length > 0) {
+    text += "AI Suggestions:\n";
+    data.suggestions.forEach(item => text += `- ${item}\n`);
+    text += "\n";
+  }
+
+  if (data.found_sections && data.found_sections.length > 0) {
+    text += "Strong Sections Found:\n";
+    data.found_sections.forEach(item => text += `- ${item}\n`);
+    text += "\n";
+  }
+
+  if (data.missing_sections && data.missing_sections.length > 0) {
+    text += "Sections That Need Improvement:\n";
+    data.missing_sections.forEach(item => text += `- ${item}\n`);
+    text += "\n";
+  }
+
+  const element = document.createElement("a");
+  const file = new Blob([text], {type: 'text/plain'});
+  element.href = URL.createObjectURL(file);
+  element.download = "Resume_Analysis_Report.txt";
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+}
+</script>
+</body>
+</html>

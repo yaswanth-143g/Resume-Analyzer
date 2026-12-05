@@ -1,0 +1,42 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "fullname": "sarath gangavarapu",
+            "email": "vasanthigangavarapu62@gmail.com",
+            "password": "789456"
+        },
+        {
+            "id": 2,
+            "fullname": "karthik",
+            "email": "karthikmyneni26@gmail.com",
+            "password": "456123"
+        },
+        {
+            "id": 3,
+            "fullname": "sai",
+            "email": "karthik.myneni011@gmail.com",
+            "password": "456123"
+        }
+    ],
+    "history": [
+        {
+            "user_id": 1,
+            "resume_name": "resume.pdf",
+            "score": 50,
+            "level": "Fresher"
+        },
+        {
+            "user_id": 2,
+            "resume_name": "weak_resume.pdf",
+            "score": 51,
+            "level": "Fresher"
+        },
+        {
+            "user_id": 1,
+            "resume_name": "resume.pdf",
+            "score": 50,
+            "level": "Fresher"
+        }
+    ]
+}

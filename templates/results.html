@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Results — AI Career Mentor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --accent: #22c55e;
+  --accent-light: #4ade80;
+  --bg-deep: #0a0e1a;
+  --bg-card: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+  --gradient-accent: linear-gradient(135deg, #22c55e, #10b981);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* Header */
+.header {
+  padding: 1rem 5%;
+  background: rgba(10,14,26,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.ai-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 8px 30px rgba(99,102,241,0.3);
+}
+
+.brand-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.back-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Main */
+.main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-title h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.4rem;
+}
+
+.page-title p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Course Card */
+.course-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.2);
+  animation: fadeUp 0.6s ease-out both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 50px rgba(99,102,241,0.15);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.course-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.level-row {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.level-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.level-title .label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.level-title .score-text {
+  color: var(--accent-light);
+  font-weight: 800;
+}
+
+.progress-bar {
+  background: rgba(255,255,255,0.06);
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-accent);
+  border-radius: 999px;
+  transition: width 1.5s cubic-bezier(0.23,1,0.32,1);
+  width: 0%;
+}
+
+.attempt-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.overall-score {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-border);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.delete-btn {
+  margin-top: 1rem;
+  padding: 8px 20px;
+  background: rgba(239,68,68,0.1);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(239,68,68,0.25);
+  color: #fecaca;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state a {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--gradient-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.empty-state a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(99,102,241,0.4);
+}
+
+@media (max-width: 768px) {
+  .main { padding: 2rem 1rem 3rem; }
+  .header-content { flex-direction: column; gap: 0.75rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="header-content">
+<a href="/" class="logo" style="text-decoration:none;">
+  <div class="ai-icon">🤖</div>
+  <span class="brand-title">AI Career Mentor</span>
+</a>
+<a href="/" class="back-btn">⬅ Back to Home</a>
+</div>
+</header>
+
+<main class="main">
+<div class="page-title">
+  <h1>📊 Interview Results</h1>
+  <p>Track your progress across all interview practice sessions</p>
+</div>
+
+<div id="results"></div>
+</main>
+
+<script>
+const results = JSON.parse(localStorage.getItem("interviewResults")) || {};
+const container = document.getElementById("results");
+
+if (Object.keys(results).length === 0) {
+  container.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h3>No Results Yet</h3>
+      <p>Complete an interview practice session to see your results here.</p>
+      <a href="/interview">Start Practicing →</a>
+    </div>
+  `;
+} else {
+  let delay = 0;
+  for (let course in results) {
+    const card = document.createElement("div");
+    card.className = "course-card";
+    card.style.animationDelay = delay + "s";
+    delay += 0.1;
+
+    let totalScoreSum = 0;
+    let totalMaxSum = 0;
+    let html = `<h2>${course.toUpperCase()}</h2>`;
+
+    ["beginner","intermediate","advanced"].forEach(level => {
+      if (results[course][level]) {
+        const data = results[course][level];
+        totalScoreSum += data.score;
+        totalMaxSum += data.total;
+
+        html += `
+          <div class="level-row">
+            <div class="level-title">
+              <span class="label">${level.toUpperCase()}</span>
+              <span class="score-text">${data.score}/${data.total} (${data.percentage}%)</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="${data.percentage}"></div>
+            </div>
+            <div class="attempt-date">Last Attempt: ${data.date}</div>
+          </div>
+        `;
+      }
+    });
+
+    const overallPercentage = totalMaxSum > 0
+      ? Math.round((totalScoreSum / totalMaxSum) * 100)
+      : 0;
+
+    html += `
+      <div class="overall-score">
+        Overall: ${totalScoreSum}/${totalMaxSum} (${overallPercentage}%)
+      </div>
+      <button class="delete-btn" onclick="deleteResult('${course}')">
+        🗑 Delete Result
+      </button>
+    `;
+
+    card.innerHTML = html;
+    container.appendChild(card);
+  }
+
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }, 200);
+}
+
+function deleteResult(course) {
+  if (!confirm('Delete results for ' + course.toUpperCase() + '?')) return;
+  let results = JSON.parse(localStorage.getItem("interviewResults")) || {};
+  delete results[course];
+  localStorage.setItem("interviewResults", JSON.stringify(results));
+  location.reload();
+}
+</script>
+
+</body>
+</html>

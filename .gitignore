@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+
+# Streamlit secrets (NEVER commit this)
+.streamlit/secrets.toml
+
+# Large files / training data
+fresher_resume_dataset.csv
+
+# Editor
+.vscode/
+*.swp
